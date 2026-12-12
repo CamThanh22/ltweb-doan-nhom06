@@ -3,13 +3,6 @@
 @section('content')
 @php
     $isMine = !empty($mine);
-    $samplePhotos = [
-        'Giáo trình Lập trình web' => 'books.jpg',
-        'Tai nghe Bluetooth' => 'headphones.jpg',
-        'Xe đạp đi học 26 inch' => 'bike.jpg',
-        'Đèn bàn học' => 'lamp.jpg',
-        'Bàn phím USB' => 'keyboard.jpg',
-    ];
     $icons = ['Giáo trình' => '📚', 'Điện tử' => '🎧', 'Xe đạp' => '🚲', 'Đồ phòng trọ' => '💡'];
 @endphp
 
@@ -68,7 +61,7 @@
 
 <div class="grid market-grid">
     @forelse($items as $item)
-        @php($sample = $samplePhotos[$item->title] ?? null)
+        @php($sample = config('listing_photos')[$item->title] ?? null)
         <article class="card market-card">
             <div class="cover">
                 @if($item->image)
