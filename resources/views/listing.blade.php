@@ -4,7 +4,16 @@
 <span class="tag">{{ \App\Models\Listing::LABELS[$item->status] }}</span>
 <h1>{{ $item->title }}</h1>
 <p class="price">{{ $item->price ? number_format($item->price, 0, ',', '.').' ₫' : 'Cho tặng' }}</p>
-<div class="images">@foreach($images as $image)<img src="{{ asset('storage/'.$image) }}" alt="Ảnh {{ $item->title }}">@endforeach</div>
+@php($sample = config('listing_photos')[$item->title] ?? null)
+@if($images->isNotEmpty() || $sample)
+<div class="images">
+    @forelse($images as $image)
+        <img src="{{ asset('storage/'.$image) }}" alt="Ảnh {{ $item->title }}">
+    @empty
+        <img src="{{ asset('assets/market-theme/photos/'.$sample) }}" alt="Ảnh minh họa {{ $item->title }}">
+    @endforelse
+</div>
+@endif
 <p>{{ $item->description }}</p><p class="muted">{{ $item->category }} · {{ $item->area }} · {{ $item->condition }}</p>
 <div class="lineup">
 <a href="{{ url('/ho-so/'.$item->user_id) }}">Hồ sơ người đăng</a>
