@@ -1,0 +1,92 @@
+:root{color-scheme:light;--green:#176344;--dark:#123f30;--ink:#182921;--muted:#4b6859;--line:#d4e0d8}
+*{box-sizing:border-box}body{margin:0;background:#f5f7f3;color:var(--ink);font:1rem/1.55 system-ui,sans-serif}a{color:#175e41}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #a6390c;outline-offset:3px}.shell{max-width:1200px;margin:auto;padding:18px 24px}
+header{background:#fff;border-bottom:1px solid var(--line)}header .shell,.lineup,.pager{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.brand{margin-right:auto;font-weight:850;font-size:1.35rem;text-decoration:none}.brand small{display:block;color:var(--muted);font-size:.85rem}
+.hero{background:radial-gradient(circle at 90% -50%,#2b785a 0 40%,transparent 41%),var(--dark);color:white;padding:clamp(22px,5vw,55px);border-radius:22px}
+.hero h1{font-size:clamp(2.2rem,6vw,4.5rem);line-height:1.05;letter-spacing:-.045em;margin:.15em 0}.hero p{max-width:42ch;color:#dceee2}
+.hero a,.primary{background:var(--green);color:#fff;border-color:var(--green)}.hero a{background:#fff;color:var(--dark)}
+.btn,button{display:inline-block;background:white;border:1px solid #abbdaf;color:#183b2b;border-radius:9px;font:inherit;text-decoration:none;padding:8px 13px;cursor:pointer}.btn:hover,button:hover{box-shadow:0 0 0 2px #a8cbb5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}.card,.panel{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}.panel,.card-body{padding:16px}.panel{margin-bottom:14px}
+.cover{display:grid;place-items:center;background:#dfede1;height:130px;font-size:2.8rem}.cover img{width:100%;height:130px;object-fit:cover}.images{display:flex;flex-wrap:wrap;gap:12px}.images img{width:min(100%,290px);max-height:220px;object-fit:cover;border-radius:10px}
+h1,h2,h3,p{overflow-wrap:anywhere}h2,h3{line-height:1.25}.tag{display:inline-block;background:#e4f2e7;color:#21563c;border-radius:20px;padding:3px 9px;font-size:.875rem}.price{font-size:1.3rem;color:var(--green);font-weight:800}.muted{color:var(--muted)}
+.stack{display:grid;gap:12px;max-width:650px}.stack button{justify-self:start}label{display:grid;gap:4px}input,select,textarea{font:inherit;border:1px solid #aebfb4;border-radius:8px;padding:8px;background:#fff;color:inherit;width:100%;min-width:0}textarea{min-height:85px}.toolbar{margin:18px 0;align-items:end}.toolbar label{flex:1 1 140px}.notice{border-left:4px solid var(--green);padding:8px 12px;background:#e2f0e5;margin:0 0 12px}.error{border-color:#a6390c;background:#fff0ec}.message{background:#eef6ef;padding:8px 12px;border-radius:9px;margin:6px 0}
+.pagination{display:flex;gap:7px;flex-wrap:wrap;list-style:none;padding:0}.page-link{display:block;padding:4px 9px;background:#fff;border-radius:6px}.page-item.active .page-link{color:#fff;background:var(--green)}footer{text-align:center;color:var(--muted)}
+meter{width:min(100%,320px);height:20px;vertical-align:middle}.small{font-size:.9rem}
+@media(max-width:600px){.shell{padding:12px}.brand{width:100%}.toolbar button{width:100%}}
+input[type=checkbox]{width:auto}
+canvas[data-chart]{max-height:300px}
+
+/* Giao diện Chợ Sinh Viên */
+@font-face {
+    font-family: "Noto Sans VI";
+    src: url("market-theme/fonts/noto-sans-vi.ttf") format("truetype");
+    font-weight: 100 900;
+    font-display: swap;
+}
+:root {
+    --green: #294d37;
+    --dark: #293f2d;
+    --ink: #1d3026;
+    --muted: #546258;
+    --line: #d8ded0;
+    --market-paper: #f7f7ee;
+    --market-white: #fffef8;
+    --market-lime: #dceaaf;
+}
+body { background: var(--market-paper); font-family: "Noto Sans VI", "Segoe UI", sans-serif; }
+.shell { max-width: 1320px; padding-inline: clamp(16px, 4vw, 58px); }
+header, .card, .panel { background: var(--market-white); }
+.brand { color: var(--ink); font-weight: 800; }
+.brand small { letter-spacing: .08em; }
+.price { color: #a7412d; }
+
+.market-hero {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    min-height: 245px;
+    overflow: hidden;
+    padding: 0;
+    border-radius: 20px;
+    background: var(--dark);
+}
+.market-hero-copy { padding: clamp(22px, 4.5vw, 52px); }
+.market-eyebrow { color: #dce9b7; font-size: .875rem; font-weight: 750; letter-spacing: .08em; }
+.market-hero h1 {
+    margin: 12px 0 15px;
+    font-size: clamp(2.35rem, 5.4vw, 4.375rem);
+    font-weight: 800;
+    font-style: normal;
+    line-height: 1.08;
+    letter-spacing: -.025em;
+}
+.market-hero h1 span { color: #ddeaab; }
+.market-hero p { margin: 0; color: #e7eddd; max-width: 43ch; }
+.market-hero-image {
+    background: linear-gradient(90deg, var(--dark), transparent 28%),
+        url("market-theme/photos/hero.jpg") center 53% / cover, #47614c;
+}
+.market-toolbar { margin: 18px 0 12px; }
+.market-toolbar .market-search { flex-basis: 210px; }
+.market-toolbar button { min-height: 42px; }
+.market-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 24px; }
+.market-chips .btn { border-radius: 999px; padding: 7px 12px; font-size: .875rem; }
+.market-chips [aria-current="true"] { background: var(--market-lime); border-color: #b4c58b; font-weight: 700; }
+.market-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 13px; }
+.market-heading h2 { margin: 0; font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 750; }
+.market-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+.market-card .cover { position: relative; height: clamp(145px, 17vw, 205px); overflow: hidden; }
+.market-card .cover img { height: 100%; min-height: 0; object-fit: cover; }
+.market-card .cover .tag { position: absolute; top: 10px; left: 10px; background: #edf2df; }
+.market-card h3 { margin: 1px 0 5px; font-size: 1.0625rem; font-weight: 700; }
+.market-card p { margin: 7px 0 12px; font-size: .875rem; }
+.market-card .btn { font-size: .875rem; padding: 7px 10px; }
+@media (max-width: 800px) {
+    .market-hero { grid-template-columns: 1fr 34%; }
+    .market-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 460px) {
+    .market-hero { grid-template-columns: 1fr; min-height: 0; }
+    .market-hero-image { display: none; }
+    .market-card .cover { height: 132px; }
+    .market-card .card-body { padding: 10px; }
+}
