@@ -67,7 +67,7 @@
                 @if($item->image)
                     <img loading="lazy" src="{{ asset('storage/'.$item->image) }}" alt="{{ $item->title }}">
                 @elseif($sample)
-                    <img loading="lazy" src="{{ asset('assets/market-theme/photos/'.$sample) }}" alt="Ảnh minh họa {{ $item->title }}">
+                    <img loading="lazy" src="{{ asset('images/'.$sample) }}" alt="Ảnh minh họa {{ $item->title }}">
                 @else
                     <span aria-hidden="true">{{ $icons[$item->category] ?? '📦' }}</span>
                 @endif

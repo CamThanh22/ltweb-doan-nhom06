@@ -10,7 +10,7 @@
     @forelse($images as $image)
         <img src="{{ asset('storage/'.$image) }}" alt="Ảnh {{ $item->title }}">
     @empty
-        <img src="{{ asset('assets/market-theme/photos/'.$sample) }}" alt="Ảnh minh họa {{ $item->title }}">
+        <img src="{{ asset('images/'.$sample) }}" alt="Ảnh minh họa {{ $item->title }}">
     @endforelse
 </div>
 @endif
